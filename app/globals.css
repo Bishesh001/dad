@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Primitive → semantic → component tokens. Tailwind utilities read the first two. */
+@theme {
+  --color-ivory: #f7f5ec;
+  --color-cream: #efeddf;
+  --color-forest: #173d2b;
+  --color-olive: #435b36;
+  --color-sage: #91a879;
+  --color-wheat: #d7a94b;
+  --color-terracotta: #b96d4c;
+  --color-charcoal: #252820;
+
+  --color-page: var(--color-ivory);
+  --color-ink: var(--color-charcoal);
+  --color-muted: #565c4c;
+  --color-line: #d9d6c3;
+  --color-on-dark: #d5dccb;
+  --color-error: #96482a;
+
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 14px;
+}
+
+:root {
+  --btn-bg: var(--color-forest);
+  --btn-fg: var(--color-ivory);
+  --btn-bg-hover: var(--color-olive);
+  --field-border: #8d9382;
+  --section-y: clamp(5rem, 10vw, 9rem);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: var(--color-sage) var(--color-cream); }
+  body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; color: var(--color-forest); line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; }
+  h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-wheat); color: var(--color-charcoal); }
+  :focus-visible { outline: 3px solid var(--color-wheat); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-forest); }
+  input, select, textarea { caret-color: var(--color-terracotta); accent-color: var(--color-forest); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+  .section { padding-block: var(--section-y); }
+
+  .btn { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: 0.65rem; border-radius: 999px; border: 1.5px solid var(--btn-bg); background: var(--btn-bg); color: var(--btn-fg); padding: 0.7rem 1.6rem; font-weight: 600; line-height: 1.2; transition: background-color 0.35s, color 0.35s, border-color 0.35s; }
+  .btn svg { transition: translate 0.45s var(--ease-out); }
+  .btn:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); }
+  .btn:hover svg { translate: 4px 0; }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+  .btn-ghost { --btn-bg: transparent; border-color: var(--color-forest); color: var(--color-forest); background: rgb(247 245 236 / 0.85); }
+  .btn-ghost:hover { background: var(--color-forest); border-color: var(--color-forest); color: var(--color-ivory); }
+  .btn-gold { --btn-bg: var(--color-wheat); --btn-fg: var(--color-charcoal); --btn-bg-hover: #e6bd66; }
+
+  .link { position: relative; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 0.45s var(--ease-out); padding-block: 0.25rem; }
+  .link:hover { background-size: 100% 1.5px; }
+
+  .field { width: 100%; min-height: 3.1rem; border: 1px solid var(--field-border); border-radius: 10px; background: white; padding: 0.7rem 0.95rem; font-size: 1rem; transition: border-color 0.25s; }
+  .field:hover { border-color: var(--color-forest); }
+  .field[aria-invalid="true"] { border-color: var(--color-error); border-width: 2px; }
+
+  .cover-sky { background: linear-gradient(var(--color-ivory), #eadfca); }
+
+  /* Keeps the title readable over the sky and the stage labels readable over the soil. */
+  .cover-scrim { background: linear-gradient(0deg, rgb(37 40 32 / 0.75), transparent 8rem); }
+  @media (min-width: 64rem) {
+    .cover-sky { background: linear-gradient(100deg, #cdc1a8, #eadfca 55%); }
+    .cover-scrim { background: linear-gradient(0deg, rgb(37 40 32 / 0.75), transparent 9rem), radial-gradient(52% 46% at 70% 34%, rgb(247 245 236 / 0.85) 40%, transparent); }
+  }
+
+  .rise { animation: rise 1.1s var(--ease-out) both; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); filter: blur(8px); } }
+
+/* Paper grain so the large ivory fields are not flat. */
+body::before { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0.05; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
