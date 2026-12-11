@@ -1,8 +1,8 @@
 export const SITE = {
   name: "Jai Baishno Devi Traders",
   tagline: "From the Fields to the Industries.",
-  // Placeholder until a domain is chosen: set NEXT_PUBLIC_SITE_URL in the host's environment.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+  // Accepts a blank setting or one without https://, either of which would otherwise crash the build. Vercel supplies its own address.
+  url: `https://${(process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.VERCEL_PROJECT_PRODUCTION_URL || "example.com").replace(/^https?:\/\//, "").replace(/\/+$/, "")}`,
   title: "Jai Baishno Devi Traders | Agricultural Wholesale Supplier",
   description:
     "Jai Baishno Devi Traders connects agricultural producers with businesses through wholesale supply of wheat, flax seeds, mustard seeds, paddy, rice, lentils, and other agricultural commodities.",
