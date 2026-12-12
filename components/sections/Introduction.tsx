@@ -13,7 +13,7 @@ export function Introduction() {
         ))}
       </svg>
       <div className="wrap relative grid items-center gap-x-16 gap-y-14 lg:grid-cols-[1.05fr_1fr]">
-        <div className="relative pb-16 pr-10 sm:pr-24">
+        <div className="relative pb-16 pr-10 sm:pr-24 max-lg:max-w-[calc(70svh+6rem)]">
           <Reveal mask>
             <Image src="/images/rice.jpg" alt="Bowl of white rice resting on woven jute" width={1024} height={1081} sizes="(min-width: 1024px) 40vw, 85vw" className="aspect-[4/5] w-full rounded-card object-cover" />
           </Reveal>

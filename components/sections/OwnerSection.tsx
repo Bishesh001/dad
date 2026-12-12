@@ -7,7 +7,7 @@ export function OwnerSection() {
     <section id="owner" className="section">
       <div className="wrap grid items-center gap-x-20 gap-y-12 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal mask>
-          <Image src="/images/owner.jpg" alt="Portrait of Deepak Chapagain of Jai Baishno Devi Traders" width={864} height={1152} sizes="(min-width: 1024px) 42vw, 90vw" className="aspect-[4/5] w-full rounded-card object-cover object-[50%_60%]" />
+          <Image src="/images/owner.jpg" alt="Portrait of Deepak Chapagain of Jai Baishno Devi Traders" width={864} height={1152} sizes="(min-width: 1024px) 42vw, 90vw" className="aspect-[4/5] w-full rounded-card object-cover object-[50%_60%] max-lg:max-w-[70svh]" />
         </Reveal>
         <Reveal>
           <h2>A Legacy Built on Hard Work and Trust</h2>
